@@ -5,6 +5,13 @@
 > describe the project direction; they should not be considered
 > implemented until they are available in the codebase.
 
+---
+
+<img alt="SupportPilot" src="https://github.com/user-attachments/assets/a3159a76-f27f-40a2-8448-b14266b5db16" />
+
+---
+
+
 SupportPilot helps businesses handle customer questions using their own
 knowledge base. It is designed to retrieve relevant information from
 company documents and FAQs, generate evidence-based answers, organize
