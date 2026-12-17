@@ -1,0 +1,29 @@
+from langchain_core.documents import Document
+
+from ..config import CHUNK_SIZE, CHUNK_OVERLAP, LENGTH_FUNCTION, SEPERATOR
+from ..base import BaseChunker
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+
+
+class RecursiveChunker(BaseChunker):
+
+    def chunk(self, document: list[Document]) -> list[Document]:
+        chunks = list[Document] = []
+        chunker = RecursiveCharacterTextSplitter(
+            separator=SEPERATOR,
+            length_function=CHUNK_SIZE,
+            chunk_size=CHUNK_OVERLAP,
+            overlap=CHUNK_OVERLAP,
+        )
+        for doc in document:
+            text = doc.page_content.strip()
+            if not text:
+                continue
+            page_metadata = dict(doc.metadata)
+            page_document = Document(
+                page_content=text,
+                metadata=page_metadata,
+            )
+            page_chunk = chunker.split_documents([page_document])
+            chunks.append(page_chunk)
+        return chunks
