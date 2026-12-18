@@ -11,8 +11,8 @@ class RecursiveChunker(BaseChunker):
         chunks = list[Document] = []
         chunker = RecursiveCharacterTextSplitter(
             separator=SEPERATOR,
-            length_function=CHUNK_SIZE,
-            chunk_size=CHUNK_OVERLAP,
+            length_function=LENGTH_FUNCTION,
+            chunk_size=CHUNK_SIZE,
             overlap=CHUNK_OVERLAP,
         )
         for doc in document:

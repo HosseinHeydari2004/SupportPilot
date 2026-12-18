@@ -21,7 +21,7 @@ class TxtLoader(BaseLoader):
             "file_type": ".txt",
         }
 
-        return Document(
+        return [Document(
             page_content=text,
             metadata=metadata,
-        )
+        )]
