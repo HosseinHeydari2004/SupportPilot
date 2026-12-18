@@ -15,7 +15,7 @@ class TxtLoader(BaseLoader):
             raise ValueError("Text file is empty")
 
         metadata = {
-            "id": str(uuid.uuid4()).split("-")[0],
+            "id": str(uuid.uuid4()),
             "source": str(path),
             "file_name": path.name,
             "file_type": ".txt",

@@ -80,7 +80,7 @@ class DocxLoader(BaseLoader):
         block_index = 0
         table_index = 0
 
-        document_id = str(uuid.uuid4()).split("-")[0]
+        document_id = str(uuid.uuid4())
 
         def flush_text():
 

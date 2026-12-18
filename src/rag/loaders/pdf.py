@@ -15,7 +15,7 @@ class PDFLoader(BaseLoader):
             path = Path(path)
 
         documents = []
-        document_id = str(uuid.uuid4()).split("-")[0]
+        document_id = str(uuid.uuid4())
         table_index = 0
 
         pdf = pymupdf.open(str(path))
