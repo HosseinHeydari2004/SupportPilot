@@ -2,7 +2,7 @@ from ..embedding.embedder import get_embedding_function
 from pathlib import Path
 from langchain_huggingface.embeddings import HuggingFaceEmbeddings
 from langchain_chroma.vectorstores import Chroma
-from typing import List
+from typing import List, Optional
 from langchain_core.documents import Document
 
 
@@ -10,13 +10,13 @@ class ChromaVectorStore:
 
     def __init__(
             self,
-            collection_name: str,
-            embedding_function: HuggingFaceEmbeddings = get_embedding_function(),
-            persist_directory: str = Path(__file__).parent.parent.parent.parent / "vector_store"
+            collection_name: str = None,
+            embedding_function: HuggingFaceEmbeddings = None,
+            persist_directory: str = None
     ):
-        self._collection_name = collection_name
-        self._embedding_function = embedding_function
-        self._persist_directory = persist_directory
+        self._collection_name = collection_name or "Chroma_Store"
+        self._embedding_function = embedding_function or get_embedding_function()
+        self._persist_directory = persist_directory or Path(__file__).parent.parent.parent.parent / "vector_store"
 
         self.vector_store = Chroma(
             collection_name=self._collection_name,
@@ -34,8 +34,9 @@ class ChromaVectorStore:
             ids=chunks_id
         )
 
-    def update_document(self, ids: str, documents: Document) -> None:
-        self.vector_store.update_document(
-            ids=ids,
-            documents=documents
-        )
+    def count_documents(self) -> int:
+        return self.vector_store._collection.count()
+
+
+    def delete_by_source(self, source: str) -> None:
+        self.vector_store.delete(where={"source": source})
