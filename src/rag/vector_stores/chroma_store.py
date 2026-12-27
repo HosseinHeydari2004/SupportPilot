@@ -37,6 +37,8 @@ class ChromaVectorStore:
     def count_documents(self) -> int:
         return self.vector_store._collection.count()
 
-
     def delete_by_source(self, source: str) -> None:
         self.vector_store.delete(where={"source": source})
+
+    def get_vector_store(self) -> Chroma:
+        return self.vector_store
