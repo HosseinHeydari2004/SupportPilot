@@ -2,6 +2,7 @@ from abc import ABC, abstractmethod
 from typing import List
 
 from langchain_core.documents import Document
+from .config import TOP_K
 
 
 class BaseRetriever(ABC):
@@ -10,6 +11,6 @@ class BaseRetriever(ABC):
     def retrieve(
             self,
             query: str,
-            top_k: int = 5
+            top_k: int = TOP_K
     ) -> List[Document]:
         raise NotImplementedError()

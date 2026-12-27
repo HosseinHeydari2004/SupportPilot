@@ -1,0 +1,6 @@
+TOP_K = 5
+
+DENSE_TOP_K = 10
+SPARSE_TOP_K = 10
+
+RRF_K = 60
