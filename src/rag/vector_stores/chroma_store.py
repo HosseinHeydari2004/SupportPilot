@@ -42,3 +42,14 @@ class ChromaVectorStore:
 
     def get_vector_store(self) -> Chroma:
         return self.vector_store
+
+    def get_documents(self) -> List[Document]:
+        data = self.vector_store.get(
+            include=["documents", "metadatas"]
+        )
+        return [Document(
+            id=doc_id,
+            page_content=text,
+            metadata=metadata or {}
+        )
+            for doc_id, text, metadata in zip(data["ids"], data["documents"], data["metadatas"])]
